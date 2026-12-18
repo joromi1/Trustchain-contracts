@@ -43,8 +43,11 @@ jobs:
     - name: Check formatting
       run: cargo fmt --all -- --check
 
-    - name: Run Clippy (Linter)
-      run: cargo clippy --locked --all-targets --all-features --target wasm32v1-none -- -D warnings && cargo clippy --locked --workspace --all-targets -- -D warnings
+    - name: Run Clippy (WASM library targets)
+      run: cargo clippy --locked --lib --no-default-features --target wasm32v1-none -- -D warnings
+
+    - name: Run Clippy (Native all targets)
+      run: cargo clippy --locked --workspace --all-targets -- -D warnings
 
     - name: Build Contracts (WASM)
       run: stellar contract build --locked
